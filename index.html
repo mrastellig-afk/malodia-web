@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malodia Congelados</title>
+<meta name="claude:search" content="Sitio web de una tienda de frutas, verduras y comidas caseras congeladas. Se recorre el catálogo con precios, se agregan productos al carrito, se elige envío por barrio o retiro y el pedido se envía por WhatsApp. Incluye novedades, recetas y preguntas frecuentes.">
+<meta name="description" content="Malodia Congelados: frutas y verduras congeladas IQF, sin azúcar ni conservantes. Envíos a CABA y Provincia. Pedidos por WhatsApp.">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a href="#inicio" class="brand" aria-label="Malodia Congelados, inicio"><img src="img/logo.png" alt="Malodia Congelados"></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#productos">Productos</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#recetas">Recetas</a>
+      <a href="#envios">Envíos</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <button class="cartbtn" id="abrirCarrito" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+      <span>Carrito</span><b id="cuentaCarrito">0</b>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap herogrid">
+    <div class="herotxt">
+      <h1>Frutas y verduras congeladas, listas para usar</h1>
+      <p class="lead">Calidad premium, sin azúcar ni conservantes.<br>Congeladas con método IQF, pieza por pieza.<br>Directo del freezer a tu receta.</p>
+      <div class="chips">
+        <span>Sin azúcar</span><span>Sin conservantes</span><span>Método IQF</span><span>Envíos CABA y Provincia</span>
+      </div>
+      <div class="ctas">
+        <a class="btn prim" href="#productos">Ver productos y precios</a>
+        <a class="btn out" href="https://wa.me/5491144141242" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+    <figure class="heroimg"><img src="img/frambuesas.jpg" alt="Bowl de frambuesas congeladas"></figure>
+  </div>
+  <div class="ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="promo">
+  <div class="wrap promogrid">
+    <div><b>Envío gratis</b> en compras desde <b>$85.000</b>, en CABA y Provincia.</div>
+    <div>Retiro sin costo en <b>Villa del Parque</b> y <b>Palermo</b>.</div>
+  </div>
+</section>
+
+<section id="productos" class="sec">
+  <div class="wrap">
+    <h2>Productos y precios</h2>
+    <p class="sub">Precios por kilo, salvo que se indique otra presentación. Sumá lo que quieras al carrito y cerrá el pedido por WhatsApp.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <input id="buscar" class="buscar" type="search" placeholder="Buscar producto (ej. frambuesa, palta, pizza)" aria-label="Buscar producto">
+    <div class="grid" id="grilla"></div>
+  </div>
+</section>
+
+<section id="novedades" class="sec alt">
+  <div class="wrap">
+    <h2>Novedades</h2>
+    <div class="news">
+      <article class="nw n1">
+        <span class="tag">Por tiempo limitado</span>
+        <h3>Combos de Navidad con 10% off</h3>
+        <p>Tres combos pensados para organizar las fiestas, con frutas y verduras a mano y preparaciones resueltas. Consultanos qué incluye cada uno y reservá el tuyo.</p>
+        <a class="btn prim sm" href="https://wa.me/5491144141242?text=Hola%20Malodia!%20Quiero%20info%20de%20los%20combos%20de%20Navidad" target="_blank" rel="noopener">Consultar combos</a>
+      </article>
+      <article class="nw n2">
+        <span class="tag">Producto destacado</span>
+        <h3>Palta Hass en mitades</h3>
+        <p>De producción tucumana, sin carozo ni cáscara, sin conservantes. Cada bolsa de 500 g trae entre 10 y 12 mitades. También en pulpa.</p>
+        <button class="btn out sm" data-add="palta-mitades">Agregar al carrito</button>
+      </article>
+      <article class="nw n3">
+        <span class="tag">Tentaciones</span>
+        <h3>Frutas bañadas en chocolate</h3>
+        <p>Frambuesas, arándanos, cerezas y mix de berries bañados en chocolate blanco, con leche y semiamargo. El equilibrio entre fruta y chocolate.</p>
+        <a class="btn out sm" href="#productos" data-tab="tentaciones">Ver tentaciones</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="recetas" class="sec">
+  <div class="wrap">
+    <h2>Recetas fáciles y saludables</h2>
+    <p class="sub">Ideas simples para aprovechar tus congelados. Tocá una receta para ver los pasos.</p>
+    <div class="recipes" id="recetasGrid"></div>
+    <p class="nota">Las recetas marcadas como "idea" son ejemplos para completar con las de Malodia.</p>
+  </div>
+</section>
+
+<section id="envios" class="sec green">
+  <div class="wrap">
+    <h2>Envíos y retiros</h2>
+    <div class="envio">
+      <div class="envtxt">
+        <h3>Envío a domicilio</h3>
+        <p>Llegamos a CABA y Provincia de Buenos Aires. El costo depende del barrio o localidad.</p>
+        <p class="gratis">Gratis en compras desde <b>$85.000</b></p>
+      </div>
+      <div class="envcalc">
+        <label for="zonaConsulta">Consultá el costo de tu zona</label>
+        <select id="zonaConsulta"></select>
+        <p class="costo" id="costoConsulta">Elegí tu barrio o localidad.</p>
+      </div>
+    </div>
+    <h3 class="retiroh">Retiros sin costo</h3>
+    <div class="envgrid retiros">
+      <div class="card">
+        <h3>Retiro en Villa del Parque</h3>
+        <p class="dir">Lascano 2504, CABA</p>
+        <div class="mapa"><a class="mapfb" href="https://www.google.com/maps/search/?api=1&query=Lascano%202504%2C%20CABA%2C%20Argentina" target="_blank" rel="noopener" aria-label="Ver mapa de Villa del Parque en Google Maps"><img src="img/mapa-villa-del-parque.jpg" alt="Mapa de Villa del Parque" loading="lazy"></a></div>
+        <p>Martes y viernes de 15 a 19 hs.</p>
+        <p class="small">El pedido se hace y se abona antes por WhatsApp. Si querés ir directo, podés, pero queda sujeto al stock disponible.</p>
+      </div>
+      <div class="card">
+        <h3>Retiro en Palermo</h3>
+        <p class="dir">French 3660, 5° C, CABA</p>
+        <div class="mapa"><a class="mapfb" href="https://www.google.com/maps/search/?api=1&query=French%203660%2C%20CABA%2C%20Argentina" target="_blank" rel="noopener" aria-label="Ver mapa de Palermo en Google Maps"><img src="img/mapa-palermo.jpg" alt="Mapa de Palermo" loading="lazy"></a></div>
+        <p>Solo los miércoles, de 10 a 13 hs y de 14 a 17 hs.</p>
+        <p class="small">El pedido se realiza antes para tenerlo listo cuando llegás.</p>
+      </div>
+    </div>
+    <h3 class="pagoh">Medios de pago</h3>
+    <ul class="pagos">
+      <li><b>Transferencia</b></li>
+      <li class="mp"><span class="mplogo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#00B1EA" d="M11.115 16.479a.93.927 0 0 1-.939-.886c-.002-.042-.006-.155-.103-.155-.04 0-.074.023-.113.059-.112.103-.254.206-.46.206a.816.814 0 0 1-.305-.066c-.535-.214-.542-.578-.521-.725.006-.038.007-.08-.02-.11l-.032-.03h-.034c-.027 0-.055.012-.093.039a.788.786 0 0 1-.454.16.7.699 0 0 1-.253-.05c-.708-.27-.65-.928-.617-1.126.005-.041-.005-.072-.03-.092l-.05-.04-.047.043a.728.726 0 0 1-.505.203.73.728 0 0 1-.732-.725c0-.4.328-.722.732-.722.364 0 .675.27.721.63l.026.195.11-.165c.01-.018.307-.46.852-.46.102 0 .21.016.316.05.434.13.508.52.519.68.008.094.075.1.09.1.037 0 .064-.024.083-.045a.746.744 0 0 1 .54-.225c.128 0 .263.03.402.09.69.293.379 1.158.374 1.167-.058.144-.061.207-.005.244l.027.013h.02c.03 0 .07-.014.134-.035.093-.032.235-.08.367-.08a.944.942 0 0 1 .94.93.936.934 0 0 1-.94.928zm7.302-4.171c-1.138-.98-3.768-3.24-4.481-3.77-.406-.302-.685-.462-.928-.533a1.559 1.554 0 0 0-.456-.07c-.182 0-.376.032-.58.095-.46.145-.918.505-1.362.854l-.023.018c-.414.324-.84.66-1.164.73a1.986 1.98 0 0 1-.43.049c-.362 0-.687-.104-.81-.258-.02-.025-.007-.066.04-.125l.008-.008 1-1.067c.783-.774 1.525-1.506 3.23-1.545h.085c1.062 0 2.12.469 2.24.524a7.03 7.03 0 0 0 3.056.724c1.076 0 2.188-.263 3.354-.795a9.135 9.11 0 0 0-.405-.317c-1.025.44-2.003.66-2.946.66-.962 0-1.925-.229-2.858-.68-.05-.022-1.22-.567-2.44-.57-.032 0-.065 0-.096.002-1.434.033-2.24.536-2.782.976-.528.013-.982.138-1.388.25-.361.1-.673.186-.979.185-.125 0-.35-.01-.37-.012-.35-.01-2.115-.437-3.518-.962-.143.1-.28.203-.415.31 1.466.593 3.25 1.053 3.812 1.089.157.01.323.027.491.027.372 0 .744-.103 1.104-.203.213-.059.446-.123.692-.17l-.196.194-1.017 1.087c-.08.08-.254.294-.14.557a.705.703 0 0 0 .268.292c.243.162.677.27 1.08.271.152 0 .297-.015.43-.044.427-.095.874-.448 1.349-.82.377-.296.913-.672 1.323-.782a1.494 1.49 0 0 1 .37-.05.611.61 0 0 1 .095.005c.27.034.533.125 1.003.472.835.62 4.531 3.815 4.566 3.846.002.002.238.203.22.537-.007.186-.11.352-.294.466a.902.9 0 0 1-.484.15.804.802 0 0 1-.428-.124c-.014-.01-1.28-1.157-1.746-1.543-.074-.06-.146-.115-.22-.115a.122.122 0 0 0-.096.045c-.073.09.01.212.105.294l1.48 1.47c.002 0 .184.17.204.395.012.244-.106.447-.35.606a.957.955 0 0 1-.526.171.766.764 0 0 1-.42-.127l-.214-.206a21.035 20.978 0 0 0-1.08-1.009c-.072-.058-.148-.112-.221-.112a.127.127 0 0 0-.094.038c-.033.037-.056.103.028.212a.698.696 0 0 0 .075.083l1.078 1.198c.01.01.222.26.024.511l-.038.048a1.18 1.178 0 0 1-.1.096c-.184.15-.43.164-.527.164a.8.798 0 0 1-.147-.012c-.106-.018-.178-.048-.212-.089l-.013-.013c-.06-.06-.602-.609-1.054-.98-.059-.05-.133-.11-.21-.11a.128.128 0 0 0-.096.042c-.09.096.044.24.1.293l.92 1.003a.204.204 0 0 1-.033.062c-.033.044-.144.155-.479.196a.91.907 0 0 1-.122.007c-.345 0-.712-.164-.902-.264a1.343 1.34 0 0 0 .13-.576 1.368 1.365 0 0 0-1.42-1.357c.024-.342-.025-.99-.697-1.274a1.455 1.452 0 0 0-.575-.125c-.146 0-.287.025-.42.075a1.153 1.15 0 0 0-.671-.564 1.52 1.515 0 0 0-.494-.085c-.28 0-.537.08-.767.242a1.168 1.165 0 0 0-.903-.43 1.173 1.17 0 0 0-.82.335c-.287-.217-1.425-.93-4.467-1.613a17.39 17.344 0 0 1-.692-.189 4.822 4.82 0 0 0-.077.494l.67.157c3.108.682 4.136 1.391 4.309 1.525a1.145 1.142 0 0 0-.09.442 1.16 1.158 0 0 0 1.378 1.132c.096.467.406.821.879 1.003a1.165 1.162 0 0 0 .415.08c.09 0 .179-.012.266-.034.086.22.282.493.722.668a1.233 1.23 0 0 0 .457.094c.122 0 .241-.022.355-.063a1.373 1.37 0 0 0 1.269.841c.37.002.726-.147.985-.41.221.121.688.341 1.163.341.06 0 .118-.002.175-.01.47-.059.689-.24.789-.382a.571.57 0 0 0 .048-.078c.11.032.234.058.373.058.255 0 .501-.086.75-.265.244-.174.418-.424.444-.637v-.01c.083.017.167.026.251.026.265 0 .527-.082.773-.242.48-.31.562-.715.554-.98a1.28 1.279 0 0 0 .978-.194 1.04 1.04 0 0 0 .502-.808 1.088 1.085 0 0 0-.16-.653c.804-.342 2.636-1.003 4.795-1.483a4.734 4.721 0 0 0-.067-.492 27.742 27.667 0 0 0-5.049 1.62zm5.123-.763c0 4.027-5.166 7.293-11.537 7.293-6.372 0-11.538-3.266-11.538-7.293 0-4.028 5.165-7.293 11.539-7.293 6.371 0 11.537 3.265 11.537 7.293zm.46.004c0-4.272-5.374-7.755-12-7.755S.002 7.277.002 11.55L0 12.004c0 4.533 4.695 8.203 11.999 8.203 7.347 0 12-3.67 12-8.204z"/></svg></span><b>Mercado Pago</b></li>
+      <li><b>Link de pago</b><span>10% de recargo</span></li>
+      <li><b>Efectivo</b><span>Solo al retirar en Villa del Parque</span></li>
+    </ul>
+    <p class="small">No se realizan reservas sin pago previo. Los productos quedan sujetos al stock disponible al momento del retiro.</p>
+  </div>
+</section>
+
+<section id="preguntas" class="sec">
+  <div class="wrap faqwrap">
+    <h2>Preguntas frecuentes</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="sec alt nosotros">
+  <div class="wrap nosgrid">
+    <img src="img/local.jpg" alt="Frente del local de Malodia en Lascano 2504">
+    <div>
+      <h2>Un emprendimiento familiar</h2>
+      <p>Malodia nació para que tengas fruta y verdura siempre a mano: lavada, cortada y lista para usar. Organizate con Malodia y olvidate de ir a comprar y de preguntarte qué comemos hoy.</p>
+      <p>Seguinos en Instagram para ver novedades, recetas y promos.</p>
+      <a class="btn out" href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">@frutascongeladas_</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap footgrid">
+    <img src="img/logo.png" alt="Malodia Congelados" class="footlogo">
+    <div>
+      <p><b>Pedidos por WhatsApp</b><br><a href="https://wa.me/5491144141242" target="_blank" rel="noopener">+54 9 11 4414-1242</a></p>
+      <p><b>Retiros</b><br>Lascano 2504, Villa del Parque · French 3660, Palermo</p>
+    </div>
+    <div>
+      <p><b>Instagram</b><br><a href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">@frutascongeladas_</a></p>
+      <p class="small">Precios sujetos a modificación y a stock disponible.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wafloat" href="https://wa.me/5491144141242" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="carrito" aria-label="Carrito de compras" aria-hidden="true">
+  <div class="dhead">
+    <h2>Tu pedido</h2>
+    <button class="x" id="cerrarCarrito" aria-label="Cerrar carrito">×</button>
+  </div>
+  <div class="dbody">
+    <div id="items"></div>
+    <div id="checkout">
+      <fieldset>
+        <legend>¿Cómo lo recibís?</legend>
+        <label class="opt"><input type="radio" name="entrega" value="caba" id="ent-caba" checked> Envío a domicilio en CABA</label>
+        <label class="opt"><input type="radio" name="entrega" value="prov" id="ent-prov"> Envío a domicilio en Provincia</label>
+        <label class="opt"><input type="radio" name="entrega" value="vdp" id="ent-vdp"> Retiro en Villa del Parque (mar y vie, 15 a 19 hs)</label>
+        <label class="opt"><input type="radio" name="entrega" value="pal" id="ent-pal"> Retiro en Palermo (mié, 10 a 13 y 14 a 17 hs)</label>
+      </fieldset>
+      <div id="zonaBox">
+        <label for="zona">Barrio o localidad</label>
+        <select id="zona"></select>
+      </div>
+      <label for="pago">Medio de pago</label>
+      <select id="pago">
+        <option value="Transferencia">Transferencia</option>
+        <option value="Mercado Pago">Mercado Pago</option>
+        <option value="Link de pago">Link de pago (10% de recargo)</option>
+        <option value="Efectivo">Efectivo (solo retiro en Villa del Parque)</option>
+      </select>
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" autocomplete="name" placeholder="Nombre y apellido">
+      <div id="dirBox">
+        <label for="direccion">Dirección de entrega</label>
+        <input id="direccion" autocomplete="street-address" placeholder="Calle, número, piso y depto">
+      </div>
+      <label for="notas">Comentarios (opcional)</label>
+      <textarea id="notas" rows="2" placeholder="Horario preferido, timbre, etc."></textarea>
+    </div>
+  </div>
+  <div class="dfoot">
+    <div class="tot"><span>Subtotal</span><b id="tSub">$0</b></div>
+    <div class="tot"><span>Envío</span><b id="tEnv">$0</b></div>
+    <div class="tot" id="rowRec" hidden><span>Recargo link de pago (10%)</span><b id="tRec">$0</b></div>
+    <p class="falta" id="falta"></p>
+    <div class="tot big"><span>Total</span><b id="tTot">$0</b></div>
+    <p class="err" id="err" role="alert"></p>
+    <a class="btn wa" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <p class="small c">Te respondemos por WhatsApp para confirmar stock, pago y entrega.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
