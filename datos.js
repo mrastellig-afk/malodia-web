@@ -4,22 +4,23 @@ var ENVIO_GRATIS_DESDE = 85000;
 var RECARGO_LINK = 0.10;
 
 var CATEGORIAS = [
-  { id: "frutas", nombre: "Frutas", color: "#E3202F" },
-  { id: "mix", nombre: "Mix de frutas", color: "#B01890" },
-  { id: "pulpas", nombre: "Pulpas", color: "#D0262E" },
-  { id: "verduras", nombre: "Verduras", color: "#2E7D1E" },
-  { id: "caserito", nombre: "Caserito", color: "#E8641B" },
-  { id: "tentaciones", nombre: "Tentaciones", color: "#6E2A7C" }
+  { id: "frutas", img: "frutas-4", nombre: "Frutas", color: "#E3202F" },
+  { id: "mix", img: "mix-3", nombre: "Mix de frutas", color: "#B01890" },
+  { id: "pulpas", img: "pulpas-5", nombre: "Pulpas", color: "#D0262E" },
+  { id: "verduras", img: "verduras-9", nombre: "Verduras", color: "#2E7D1E" },
+  { id: "caserito", img: "caserito-4", nombre: "Caserito", color: "#E8641B" },
+  { id: "tentaciones", img: "tentaciones-4", nombre: "Tentaciones", color: "#6E2A7C" }
 ];
 
+// destacado: true muestra el producto en "Productos destacados".
 // unidad: lo que trae cada unidad que se suma al carrito
 var PRODUCTOS = [
-  { id: "arandanos", cat: "frutas", nombre: "Arándanos", unidad: "1 kg", precio: 10600, img: "frutas-1" },
+  { id: "arandanos", destacado: true, cat: "frutas", nombre: "Arándanos", unidad: "1 kg", precio: 10600, img: "frutas-1" },
   { id: "arandanos-xxl", cat: "frutas", nombre: "Arándanos XXL", unidad: "1 kg", precio: 10800, img: "frutas-2" },
   { id: "frutilla", cat: "frutas", nombre: "Frutilla", unidad: "1 kg", precio: 6800, img: "frutas-3" },
-  { id: "frambuesas-enteras", cat: "frutas", nombre: "Frambuesas enteras", unidad: "500 g", precio: 11900, img: "frutas-4" },
+  { id: "frambuesas-enteras", destacado: true, cat: "frutas", nombre: "Frambuesas enteras", unidad: "500 g", precio: 11900, img: "frutas-4" },
   { id: "frambuesas-partidas", cat: "frutas", nombre: "Frambuesas partidas", unidad: "1 kg", precio: 13900, img: "frutas-5" },
-  { id: "mango", cat: "frutas", nombre: "Mango en cubos", unidad: "1 kg", precio: 8600, img: "frutas-6" },
+  { id: "mango", destacado: true, cat: "frutas", nombre: "Mango en cubos", unidad: "1 kg", precio: 8600, img: "frutas-6" },
   { id: "arilos-granada", cat: "frutas", nombre: "Arilos de granada", unidad: "1 kg", precio: 7200, img: "frutas-7" },
   { id: "moras", cat: "frutas", nombre: "Moras", unidad: "1 kg", precio: 11000, img: "frutas-8" },
   { id: "anana", cat: "frutas", nombre: "Ananá en cubos", unidad: "1 kg", precio: 14500, img: "frutas-9" },
@@ -30,12 +31,12 @@ var PRODUCTOS = [
   { id: "melon", cat: "frutas", nombre: "Melón", unidad: "1 kg", precio: 10300, img: "frutas-14" },
   { id: "kiwi", cat: "frutas", nombre: "Kiwi", unidad: "1 kg", precio: 13500, img: "frutas-15" },
   { id: "cerezas", cat: "frutas", nombre: "Cerezas", unidad: "1 kg", precio: 11300, img: "frutas-16" },
-  { id: "palta-mitades", cat: "frutas", nombre: "Palta Hass en mitades", unidad: "500 g", precio: 6700, img: "frutas-17", desc: "10 a 12 mitades, sin carozo ni cáscara" },
+  { id: "palta-mitades", destacado: true, cat: "frutas", nombre: "Palta Hass en mitades", unidad: "500 g", precio: 6700, img: "frutas-17", desc: "10 a 12 mitades, sin carozo ni cáscara" },
   { id: "tuna", cat: "frutas", nombre: "Tuna en rodajas", unidad: "1 kg", precio: 2200, img: "frutas-18" },
   { id: "pitaya", cat: "frutas", nombre: "Pitaya", unidad: "500 g", precio: 10000, img: "frutas-19" },
 
   { id: "mix-bosque", cat: "mix", nombre: "Mix del bosque", unidad: "1 kg", precio: 15400, img: "mix-1", desc: "Frambuesas, arándanos y moras" },
-  { id: "mix-premium", cat: "mix", nombre: "Mix premium", unidad: "1 kg", precio: 13600, img: "mix-2", desc: "Frambuesas, arándanos, moras y frutillas" },
+  { id: "mix-premium", destacado: true, cat: "mix", nombre: "Mix premium", unidad: "1 kg", precio: 13600, img: "mix-2", desc: "Frambuesas, arándanos, moras y frutillas" },
   { id: "mix-berries", cat: "mix", nombre: "Mix berries", unidad: "1 kg", precio: 9900, img: "mix-3", desc: "Frutillas, moras y arándanos" },
   { id: "ecomix", cat: "mix", nombre: "Ecomix", unidad: "1 kg", precio: 7200, img: "mix-4", desc: "Frutillas, moras y arándanos" },
 
@@ -43,7 +44,7 @@ var PRODUCTOS = [
   { id: "maracuya-sin", cat: "pulpas", nombre: "Maracuyá sin semillas", unidad: "1 kg", precio: 11400, img: "pulpas-2" },
   { id: "maracuya-con", cat: "pulpas", nombre: "Maracuyá con semillas", unidad: "1 kg", precio: 10400, img: "pulpas-3" },
   { id: "pulpa-palta", cat: "pulpas", nombre: "Pulpa de palta", unidad: "500 g", precio: 6500, img: "pulpas-4" },
-  { id: "acai", cat: "pulpas", nombre: "Açaí", unidad: "500 g", precio: 9200, img: "pulpas-5" },
+  { id: "acai", destacado: true, cat: "pulpas", nombre: "Açaí", unidad: "500 g", precio: 9200, img: "pulpas-5" },
 
   { id: "arvejas", cat: "verduras", nombre: "Arvejas", unidad: "1 kg", precio: 8200, img: "verduras-1" },
   { id: "brocoli", cat: "verduras", nombre: "Brócoli", unidad: "1 kg", precio: 7800, img: "verduras-2" },
@@ -53,7 +54,7 @@ var PRODUCTOS = [
   { id: "morron", cat: "verduras", nombre: "Morrón en cubos", unidad: "1 kg", precio: 8000, img: "verduras-6" },
   { id: "zanahoria", cat: "verduras", nombre: "Zanahoria en cubos chiquitos", unidad: "1 kg", precio: 6700, img: "verduras-7" },
   { id: "zapallo", cat: "verduras", nombre: "Zapallo en cubos", unidad: "1 kg", precio: 6700, img: "verduras-8" },
-  { id: "mix-primavera", cat: "verduras", nombre: "Mix primavera", unidad: "1 kg", precio: 8600, img: "verduras-9", desc: "Choclo, zanahoria y arvejas" },
+  { id: "mix-primavera", destacado: true, cat: "verduras", nombre: "Mix primavera", unidad: "1 kg", precio: 8600, img: "verduras-9", desc: "Choclo, zanahoria y arvejas" },
 
   { id: "pancake-banana", cat: "caserito", nombre: "Pancake de banana", unidad: "pack x 6", precio: 8000, img: "caserito-1" },
   { id: "pancake-manzana", cat: "caserito", nombre: "Pancake de manzana y canela", unidad: "pack x 6", precio: 8200, img: "caserito-2" },
@@ -66,7 +67,7 @@ var PRODUCTOS = [
   { id: "tarta-calabaza", cat: "caserito", nombre: "Tarta integral de calabaza", unidad: "unidad", precio: 8500, img: "caserito-9" },
   { id: "tarta-vegetales", cat: "caserito", nombre: "Tarta integral de vegetales", unidad: "unidad", precio: 8500, img: "caserito-10" },
 
-  { id: "t-frambuesas", cat: "tentaciones", nombre: "Frambuesas bañadas", unidad: "120 g", precio: 6500, img: "tentaciones-1", desc: "Chocolate blanco y con leche" },
+  { id: "t-frambuesas", destacado: true, cat: "tentaciones", nombre: "Frambuesas bañadas", unidad: "120 g", precio: 6500, img: "tentaciones-1", desc: "Chocolate blanco y con leche" },
   { id: "t-arandanos", cat: "tentaciones", nombre: "Arándanos bañados", unidad: "120 g", precio: 6500, img: "tentaciones-2", desc: "Chocolate blanco y con leche" },
   { id: "t-cerezas", cat: "tentaciones", nombre: "Cerezas bañadas", unidad: "120 g", precio: 6500, img: "tentaciones-3", desc: "Chocolate blanco y semiamargo" },
   { id: "t-berries", cat: "tentaciones", nombre: "Mix de berries bañados", unidad: "150 g", precio: 6500, img: "tentaciones-4", desc: "Chocolate blanco, con leche y semiamargo" }

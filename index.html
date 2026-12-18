@@ -14,52 +14,105 @@
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-
+<div class="topbar">
+  <div class="wrap topbargrid">
+    <span><b>Envío gratis</b> desde $85.000 en CABA y Provincia</span>
+    <span class="tbr"><a href="https://wa.me/5491144141242" target="_blank" rel="noopener">WhatsApp +54 9 11 4414-1242</a><a href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">@frutascongeladas_</a></span>
+  </div>
+</div>
 <header class="top">
   <div class="wrap bar">
     <a href="#inicio" class="brand" aria-label="Malodia Congelados, inicio"><img src="img/logo.png" alt="Malodia Congelados"></a>
-    <nav class="menu" aria-label="Secciones">
-      <a href="#productos">Productos</a>
-      <a href="#novedades">Novedades</a>
+    <nav class="menu" id="menu" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#destacados">Destacados</a>
       <a href="#recetas">Recetas</a>
+      <a href="#nosotros">Nosotros</a>
       <a href="#envios">Envíos</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    <button class="cartbtn" id="abrirCarrito" aria-label="Abrir carrito">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
-      <span>Carrito</span><b id="cuentaCarrito">0</b>
-    </button>
+    <div class="acciones">
+      <button class="icobtn" id="abrirBuscar" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="cartbtn" id="abrirCarrito" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span id="totalChico">$0</span><b id="cuentaCarrito">0</b>
+      </button>
+      <button class="icobtn menubtn" id="abrirMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="hero" id="inicio">
-  <div class="wrap herogrid">
-    <div class="herotxt">
-      <h1>Frutas y verduras congeladas, listas para usar</h1>
-      <p class="lead">Calidad premium, sin azúcar ni conservantes.<br>Congeladas con método IQF, pieza por pieza.<br>Directo del freezer a tu receta.</p>
-      <div class="chips">
-        <span>Sin azúcar</span><span>Sin conservantes</span><span>Método IQF</span><span>Envíos CABA y Provincia</span>
-      </div>
-      <div class="ctas">
-        <a class="btn prim" href="#productos">Ver productos y precios</a>
-        <a class="btn out" href="https://wa.me/5491144141242" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
-      </div>
+<section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Destacados de Malodia">
+  <div class="slides" id="slides">
+    <div class="slide on" style="--sc:var(--red)">
+      <img src="img/banner-1.jpg" alt="Frutillas, frambuesas, moras y arándanos congelados en una fuente">
+      <div class="wrap slidetxt"><div class="sbox">
+        <span class="stag">Calidad premium · Método IQF</span>
+        <h1>Frutas y verduras congeladas, listas para usar</h1>
+        <p>Calidad premium, sin azúcar ni conservantes.<br>Congeladas con método IQF, pieza por pieza.<br>Directo del freezer a tu receta.</p>
+        <div class="ctas"><a class="btn prim" href="#tienda">Ver tienda</a><a class="btn out" href="#destacados">Destacados</a></div>
+      </div></div>
     </div>
-    <figure class="heroimg"><img src="img/frambuesas.jpg" alt="Bowl de frambuesas congeladas"></figure>
+    <div class="slide" style="--sc:var(--green)">
+      <img src="img/banner-2.jpg" alt="Mix primavera congelado: arvejas, zanahoria y choclo" loading="lazy">
+      <div class="wrap slidetxt"><div class="sbox">
+        <span class="stag">Verduras IQF</span>
+        <h2 class="h1">Verduras cortadas y listas para cocinar</h2>
+        <p>Arvejas, choclo, brócoli, espinaca, morrón y más. Sin lavar, sin pelar, sin desperdicio.</p>
+        <div class="ctas"><a class="btn prim" href="#tienda" data-tab="verduras">Ver verduras</a></div>
+      </div></div>
+    </div>
+    <div class="slide" style="--sc:var(--mag)">
+      <img src="img/banner-3.jpg" alt="Frambuesas bañadas en chocolate" loading="lazy">
+      <div class="wrap slidetxt"><div class="sbox">
+        <span class="stag">Tentaciones</span>
+        <h2 class="h1">Frutas bañadas en chocolate</h2>
+        <p>Frambuesas, arándanos, cerezas y mix de berries con chocolate blanco, con leche y semiamargo.</p>
+        <div class="ctas"><a class="btn prim" href="#tienda" data-tab="tentaciones">Ver tentaciones</a></div>
+      </div></div>
+    </div>
   </div>
-  <div class="ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="sarrow prev" id="slidePrev" aria-label="Anterior">‹</button>
+  <button class="sarrow next" id="slideNext" aria-label="Siguiente">›</button>
+  <div class="sdots" id="sdots"></div>
 </section>
 
-<section class="promo">
+<section class="promo" aria-label="Beneficios">
   <div class="wrap promogrid">
-    <div><b>Envío gratis</b> en compras desde <b>$85.000</b>, en CABA y Provincia.</div>
-    <div>Retiro sin costo en <b>Villa del Parque</b> y <b>Palermo</b>.</div>
+    <div><b>Envío gratis</b><span>En compras desde $85.000</span></div>
+    <div><b>Retiro sin costo</b><span>Villa del Parque y Palermo</span></div>
+    <div><b>100% fruta</b><span>Sin azúcar ni conservantes</span></div>
+    <div><b>Pagá como quieras</b><span>Transferencia o Mercado Pago</span></div>
   </div>
 </section>
 
-<section id="productos" class="sec">
+<section id="categorias" class="sec">
   <div class="wrap">
+    <p class="kicker">Categorías</p>
+    <h2>Descubrí nuestra variedad</h2>
+    <p class="sub">Frutas, verduras, pulpas y más, congeladas en su mejor momento. Elegí una categoría para ver productos y precios.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section id="destacados" class="sec alt">
+  <div class="wrap">
+    <p class="kicker">Productos destacados</p>
+    <h2>Productos estrella que no pueden faltar</h2>
+    <p class="sub">Los que más se llevan. Sumalos al carrito y cerrá el pedido por WhatsApp.</p>
+    <div class="grid" id="destGrid"></div>
+  </div>
+</section>
+
+<section id="tienda" class="sec">
+  <div class="wrap">
+    <p class="kicker">Tienda</p>
     <h2>Productos y precios</h2>
     <p class="sub">Precios por kilo, salvo que se indique otra presentación. Sumá lo que quieras al carrito y cerrá el pedido por WhatsApp.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
@@ -68,9 +121,10 @@
   </div>
 </section>
 
-<section id="novedades" class="sec alt">
+<section id="novedades" class="sec">
   <div class="wrap">
-    <h2>Novedades</h2>
+    <p class="kicker">Novedades</p>
+    <h2>Lo nuevo de Malodia</h2>
     <div class="news">
       <article class="nw n1">
         <span class="tag">Por tiempo limitado</span>
@@ -88,14 +142,28 @@
         <span class="tag">Tentaciones</span>
         <h3>Frutas bañadas en chocolate</h3>
         <p>Frambuesas, arándanos, cerezas y mix de berries bañados en chocolate blanco, con leche y semiamargo. El equilibrio entre fruta y chocolate.</p>
-        <a class="btn out sm" href="#productos" data-tab="tentaciones">Ver tentaciones</a>
+        <a class="btn out sm" href="#tienda" data-tab="tentaciones">Ver tentaciones</a>
       </article>
     </div>
   </div>
 </section>
 
-<section id="recetas" class="sec">
+<section id="nosotros" class="sec alt nosotros">
+  <div class="wrap nosgrid">
+    <img src="img/local.jpg" alt="Frente del local de Malodia en Lascano 2504" loading="lazy">
+    <div>
+      <p class="kicker">Nosotros</p>
+      <h2>Malodia, congelados saludables</h2>
+      <p>Somos un emprendimiento familiar. Malodia nació para que tengas fruta y verdura siempre a mano: lavada, cortada y lista para usar.</p>
+      <p>Organizate con Malodia y olvidate de ir a comprar y de preguntarte qué comemos hoy. Congelamos con método IQF, pieza por pieza, para conservar sabor, color y nutrientes.</p>
+      <div class="ctas"><a class="btn prim" href="#tienda">Ver productos</a><a class="btn out" href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">@frutascongeladas_</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="recetas" class="sec alt">
   <div class="wrap">
+    <p class="kicker">Recetas</p>
     <h2>Recetas fáciles y saludables</h2>
     <p class="sub">Ideas simples para aprovechar tus congelados. Tocá una receta para ver los pasos.</p>
     <div class="recipes" id="recetasGrid"></div>
@@ -105,7 +173,8 @@
 
 <section id="envios" class="sec green">
   <div class="wrap">
-    <h2>Envíos y retiros</h2>
+    <p class="kicker">Envíos y retiros</p>
+    <h2>Te lo llevamos o lo pasás a buscar</h2>
     <div class="envio">
       <div class="envtxt">
         <h3>Envío a domicilio</h3>
@@ -148,35 +217,54 @@
 
 <section id="preguntas" class="sec">
   <div class="wrap faqwrap">
-    <h2>Preguntas frecuentes</h2>
+    <p class="kicker">Preguntas frecuentes</p>
+    <h2>Todo lo que tenés que saber</h2>
     <div id="faq"></div>
   </div>
 </section>
 
-<section class="sec alt nosotros">
-  <div class="wrap nosgrid">
-    <img src="img/local.jpg" alt="Frente del local de Malodia en Lascano 2504">
+<section id="contacto" class="sec contacto">
+  <div class="wrap contgrid">
     <div>
-      <h2>Un emprendimiento familiar</h2>
-      <p>Malodia nació para que tengas fruta y verdura siempre a mano: lavada, cortada y lista para usar. Organizate con Malodia y olvidate de ir a comprar y de preguntarte qué comemos hoy.</p>
-      <p>Seguinos en Instagram para ver novedades, recetas y promos.</p>
-      <a class="btn out" href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">@frutascongeladas_</a>
+      <p class="kicker">Contacto</p>
+      <h2>¡Queremos saber de vos!</h2>
+      <p>Escribinos por WhatsApp para hacer tu pedido, consultar stock o pedirnos una recomendación. Te respondemos a la brevedad.</p>
+      <a class="btn wa big" href="https://wa.me/5491144141242" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
     </div>
+    <ul class="contlist">
+      <li><b>WhatsApp</b><a href="https://wa.me/5491144141242" target="_blank" rel="noopener">+54 9 11 4414-1242</a></li>
+      <li><b>Retiro en Villa del Parque</b><span>Lascano 2504, CABA · martes y viernes de 15 a 19 hs</span></li>
+      <li><b>Retiro en Palermo</b><span>French 3660, 5° C, CABA · miércoles de 10 a 13 y de 14 a 17 hs</span></li>
+      <li><b>Instagram</b><a href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">@frutascongeladas_</a></li>
+    </ul>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap footgrid">
-    <img src="img/logo.png" alt="Malodia Congelados" class="footlogo">
     <div>
-      <p><b>Pedidos por WhatsApp</b><br><a href="https://wa.me/5491144141242" target="_blank" rel="noopener">+54 9 11 4414-1242</a></p>
-      <p><b>Retiros</b><br>Lascano 2504, Villa del Parque · French 3660, Palermo</p>
+      <img src="img/logo.png" alt="Malodia Congelados" class="footlogo">
+      <p class="small">Frutas y verduras congeladas IQF, sin azúcar ni conservantes.</p>
+    </div>
+    <nav aria-label="Menú del pie">
+      <b>Menú</b>
+      <a href="#inicio">Inicio</a><a href="#tienda">Tienda</a><a href="#destacados">Destacados</a><a href="#recetas">Recetas</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+    </nav>
+    <div>
+      <b>Pedidos</b>
+      <a href="https://wa.me/5491144141242" target="_blank" rel="noopener">WhatsApp +54 9 11 4414-1242</a>
+      <span>Lascano 2504, Villa del Parque</span>
+      <span>French 3660, Palermo</span>
     </div>
     <div>
-      <p><b>Instagram</b><br><a href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">@frutascongeladas_</a></p>
-      <p class="small">Precios sujetos a modificación y a stock disponible.</p>
+      <b>Seguinos</b>
+      <a href="https://www.instagram.com/frutascongeladas_/" target="_blank" rel="noopener">Instagram @frutascongeladas_</a>
     </div>
+  </div>
+  <div class="wrap footbot">
+    <span>© 2026 Malodia Congelados</span>
+    <span>Precios sujetos a modificación y a stock disponible.</span>
   </div>
 </footer>
 

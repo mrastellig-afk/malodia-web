@@ -21,6 +21,7 @@ function tarjeta(p) {
   const q = carrito[p.id] || 0;
   const c = catDe[p.cat].color;
   return `<article class="prod" style="--c:${c}">
+    ${p.destacado ? `<span class="badge">Destacado</span>` : ""}
     <img src="img/p/${p.img}.jpg" alt="${esc(p.nombre)}" loading="lazy">
     <div class="pinfo">
       <span class="pcat">${catDe[p.cat].nombre}</span>
@@ -41,11 +42,43 @@ function catalogo() {
     : tab === "todos" || p.cat === tab);
   $("grilla").innerHTML = lista.length ? lista.map(tarjeta).join("") : `<p class="vacio">No encontramos ese producto. Escribinos por WhatsApp y te ayudamos.</p>`;
   tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", !q && b.dataset.c === tab));
+  $("destGrid").innerHTML = PRODUCTOS.filter(p => p.destacado).map(tarjeta).join("");
 }
+
+// ---- categorías ----
+$("cats").innerHTML = CATEGORIAS.map(c => {
+  const n = PRODUCTOS.filter(p => p.cat === c.id).length;
+  return `<a class="cat" href="#tienda" data-tab="${c.id}" style="--c:${c.color}">
+    <img src="img/p/${c.img}.jpg" alt="" loading="lazy">
+    <span class="catn">${c.nombre}</span><small>${n} productos</small></a>`;
+}).join("");
 
 tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.c; $("buscar").value = ""; catalogo(); });
 $("buscar").addEventListener("input", catalogo);
-document.querySelectorAll("[data-tab]").forEach(a => a.addEventListener("click", () => { tab = a.dataset.tab; catalogo(); }));
+document.addEventListener("click", e => { const a = e.target.closest("[data-tab]"); if (a) { tab = a.dataset.tab; $("buscar").value = ""; catalogo(); } });
+
+// ---- buscador y menú móvil ----
+$("abrirBuscar").addEventListener("click", () => { $("tienda").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("buscar").focus({ preventScroll: true }), 450); });
+const menu = $("menu"), mbtn = $("abrirMenu");
+mbtn.addEventListener("click", () => { const on = menu.classList.toggle("on"); mbtn.setAttribute("aria-expanded", on); });
+menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("on"); mbtn.setAttribute("aria-expanded", false); } });
+
+// ---- carrusel ----
+{
+  const sl = [...document.querySelectorAll("#slides .slide")];
+  let i = 0, timer;
+  $("sdots").innerHTML = sl.map((_, k) => `<button aria-label="Ver destacado ${k + 1}"></button>`).join("");
+  const dots = [...$("sdots").children];
+  const ir = k => { i = (k + sl.length) % sl.length; sl.forEach((s, j) => s.classList.toggle("on", j === i)); dots.forEach((d, j) => d.setAttribute("aria-current", j === i)); };
+  const auto = () => { clearInterval(timer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => ir(i + 1), 6000); };
+  dots.forEach((d, k) => d.addEventListener("click", () => { ir(k); auto(); }));
+  $("slidePrev").addEventListener("click", () => { ir(i - 1); auto(); });
+  $("slideNext").addEventListener("click", () => { ir(i + 1); auto(); });
+  let x0 = null;
+  $("slides").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $("slides").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { ir(i + (dx < 0 ? 1 : -1)); auto(); } x0 = null; });
+  ir(0); auto();
+}
 
 // ---- acciones de carrito en cualquier parte de la página ----
 document.addEventListener("click", e => {
@@ -113,6 +146,7 @@ function render() {
   $("tEnv").textContent = !c.domicilio ? "Sin costo (retiro)" : c.gratis ? "¡Gratis!" : c.zona ? fmt(c.envio) : "Elegí tu zona";
   $("rowRec").hidden = !c.rec; $("tRec").textContent = fmt(c.rec);
   $("tTot").textContent = fmt(c.total);
+  $("totalChico").textContent = fmt(c.sub);
   const falta = ENVIO_GRATIS_DESDE - c.sub;
   $("falta").textContent = c.domicilio && c.sub && falta > 0 ? `Te faltan ${fmt(falta)} para tener envío gratis.` : "";
   $("enviar").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje(c));
