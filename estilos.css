@@ -306,3 +306,13 @@ legend,#checkout label:not(.opt){font-weight:800;margin:14px 0 6px;display:block
 @media(max-width:520px){.brand img{height:44px}}
 @media(max-width:360px){.brand img{height:38px}}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn.full{width:100%;font-size:17px}
+.btn:disabled{opacity:.6;cursor:wait}
+.walink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:4px;font-weight:800;color:var(--wa);text-decoration:none;font-size:15px}
+.walink:hover{text-decoration:underline}
+.walink svg{width:20px;height:20px;fill:currentColor}
+.listo{text-align:center;padding:24px 4px}
+.listo .ok{width:64px;height:64px;border-radius:50%;background:var(--wa);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 12px}
+.listo h3{font-size:34px}
+.listo p{margin:0 0 10px}
+.dfoot[hidden]{display:none}

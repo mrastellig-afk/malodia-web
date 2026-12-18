@@ -57,7 +57,14 @@ function armarPedido(body, D) {
   if (domicilio && sub >= D.ENVIO_GRATIS_DESDE) { envio = 0; gratis = true; }
   const rec = pago === "Link de pago" ? (sub + envio) * D.RECARGO_LINK : 0;
   const email = limpio(body.email, 120);
+  const modo = body.modo === "web" ? "web" : "whatsapp";
+  if (modo === "web") {
+    if (!limpio(body.nombre)) throw new Error("Falta tu nombre.");
+    if (!emailOk(email)) throw new Error("Revisá tu email.");
+    if (String(body.telefono || "").replace(/\D/g, "").length < 8) throw new Error("Falta tu celular.");
+  }
   return {
+    modo,
     numero: "M" + Date.now().toString(36).toUpperCase().slice(-6),
     lineas, sub, envio, gratis, rec, total: sub + envio + rec,
     entrega: ENTREGAS[e], domicilio, zona, pago,
@@ -98,11 +105,12 @@ function marco(titulo, cuerpo) {
 
 function mailCliente(o) {
   const wa = `https://wa.me/${o.whatsapp}`;
-  return marco(`¡Gracias${o.nombre ? ", " + esc(o.nombre.split(" ")[0]) : ""}! Recibimos tu pedido`, `
-    <p style="margin:0 0 16px;font-size:15px;line-height:1.5">Tu pedido <b>${o.numero}</b> nos llegó. Te escribimos por WhatsApp para confirmar stock, el pago y la entrega. Los productos quedan reservados una vez abonado el pedido.</p>
+  const hola = o.nombre ? ", " + esc(o.nombre.split(" ")[0]) : "";
+  return marco(o.modo === "web" ? `¡Gracias${hola}! Tu pedido está confirmado` : `¡Gracias${hola}! Recibimos tu pedido`, `
+    <p style="margin:0 0 16px;font-size:15px;line-height:1.5">Tu pedido <b>${o.numero}</b> quedó registrado. En breve te contactamos${o.telefono ? " al " + esc(o.telefono) : ""} para coordinar el pago y la entrega. Los productos quedan reservados una vez abonado el pedido.</p>
     ${tabla(o)}
     <div style="background:#fbf6ee;border-radius:12px;padding:14px 16px;margin:18px 0;font-size:14px;line-height:1.5">${datosEntrega(o)}</div>
-    <p style="margin:0 0 18px;font-size:14px;color:#555">Si no enviaste el mensaje de WhatsApp, o querés cambiar algo, escribinos:</p>
+    <p style="margin:0 0 18px;font-size:14px;color:#555">¿Querés cambiar algo o tenés una consulta? Escribinos:</p>
     <a href="${wa}" style="display:inline-block;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px">Escribir por WhatsApp</a>`);
 }
 
@@ -115,7 +123,7 @@ function mailAdmin(o) {
       ${datosEntrega(o)}
     </div>
     ${tabla(o)}
-    <p style="margin:18px 0 0;font-size:13px;color:#777">El cliente también abrió WhatsApp con este pedido. Los precios se calcularon con la lista de la web al momento de la compra.</p>`);
+    <p style="margin:18px 0 0;font-size:13px;color:#777">${o.modo === "web" ? "Pedido confirmado en la web: contactá al cliente para coordinar pago y entrega." : "El cliente eligió terminar el pedido por WhatsApp; revisá también ese chat."} Los precios se calcularon con la lista de la web al momento de la compra.</p>`);
 }
 
 async function enviar(key, from, to, subject, html, replyTo) {
@@ -131,7 +139,7 @@ async function enviar(key, from, to, subject, html, replyTo) {
 module.exports = async (req, res) => {
   if (req.method !== "POST") { res.setHeader("Allow", "POST"); return res.status(405).json({ ok: false }); }
   const { RESEND_API_KEY: key, MAIL_FROM: from, MAIL_ADMIN: admin } = process.env;
-  if (!key || !from || !admin) return res.status(503).json({ ok: false, error: "Mails no configurados." });
+  if (!key || !from || !admin) return res.status(503).json({ ok: false, error: "Por ahora no pudimos registrar el pedido en la web." });
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = null; } }
   if (!body || body.web) return res.status(400).json({ ok: false }); // "web" es un campo trampa para bots
@@ -139,10 +147,12 @@ module.exports = async (req, res) => {
   try { o = armarPedido(body, cargarDatos()); } catch (e) { return res.status(400).json({ ok: false, error: e.message }); }
   const admins = admin.split(",").map(s => s.trim()).filter(Boolean);
   const resultados = await Promise.allSettled([
-    enviar(key, from, admins, `Nuevo pedido ${o.numero} · ${fmt(o.total)} · ${o.nombre || "web"}`, mailAdmin(o), o.email || undefined),
-    o.email ? enviar(key, from, [o.email], `Recibimos tu pedido ${o.numero} · Malodia Congelados`, mailCliente(o), admins[0]) : Promise.resolve(null)
+    enviar(key, from, admins, `Nuevo pedido ${o.numero} · ${fmt(o.total)} · ${o.nombre || "web"}${o.modo === "whatsapp" ? " (WhatsApp)" : ""}`, mailAdmin(o), o.email || undefined),
+    o.email ? enviar(key, from, [o.email], `${o.modo === "web" ? "Pedido confirmado" : "Recibimos tu pedido"} ${o.numero} · Malodia Congelados`, mailCliente(o), admins[0]) : Promise.resolve(null)
   ]);
   const fallas = resultados.filter(r => r.status === "rejected").map(r => r.reason.message);
   if (fallas.length) console.error("Error enviando mails:", fallas);
-  res.status(fallas.length === 2 || (fallas.length && !o.email) ? 502 : 200).json({ ok: !fallas.length, numero: o.numero });
+  const adminFallo = resultados[0].status === "rejected";
+  if (adminFallo) return res.status(502).json({ ok: false, error: "No pudimos registrar el pedido." });
+  res.status(200).json({ ok: true, numero: o.numero, mailCliente: resultados[1].status === "fulfilled" });
 };

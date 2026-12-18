@@ -142,6 +142,9 @@ function render() {
       <div class="isub">${fmt(l.sub)}<button class="del" data-quitar="${l.p.id}" aria-label="Eliminar ${esc(l.p.nombre)}">Quitar</button></div>
     </div>`).join("") : `<p class="vacio">Tu carrito está vacío. Sumá productos desde el catálogo.</p>`;
   $("checkout").hidden = !c.lineas.length;
+  document.querySelector(".dfoot").hidden = !c.lineas.length;
+  if (c.lineas.length) $("listo").hidden = true;
+  if (!c.lineas.length && !$("listo").hidden) $("items").innerHTML = "";
   $("tSub").textContent = fmt(c.sub);
   $("tEnv").textContent = !c.domicilio ? "Sin costo (retiro)" : c.gratis ? "¡Gratis!" : c.zona ? fmt(c.envio) : "Elegí tu zona";
   $("rowRec").hidden = !c.rec; $("tRec").textContent = fmt(c.rec);
@@ -150,6 +153,14 @@ function render() {
   const falta = ENVIO_GRATIS_DESDE - c.sub;
   $("falta").textContent = c.domicilio && c.sub && falta > 0 ? `Te faltan ${fmt(falta)} para tener envío gratis.` : "";
   $("enviar").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje(c));
+}
+
+function problemasWeb(c) {
+  const p = problemas(c); if (p) return p;
+  if (!$("nombre").value.trim()) return "Completá tu nombre.";
+  if (!$("email").value.trim()) return "Completá tu email para recibir la confirmación.";
+  if ($("telefono").value.replace(/\D/g, "").length < 8) return "Completá tu celular para coordinar la entrega.";
+  return "";
 }
 
 function problemas(c) {
@@ -186,25 +197,53 @@ $("enviar").addEventListener("click", e => {
   const p = problemas(calcular());
   $("err").textContent = p;
   if (p) { e.preventDefault(); return; }
-  avisarPorMail();
+  enviarPedido("whatsapp").catch(() => {});
 });
 
-// ---- mails de confirmación (función /api/pedido en Vercel) ----
+// ---- finalizar pedido en la web (función /api/pedido en Vercel, manda los mails) ----
 let ultimoEnvio = "";
-function avisarPorMail() {
-  const datos = {
-    items: carrito, entrega: entrega(), zona: $("zona").value, pago: $("pago").value,
+function datosPedido(modo) {
+  return {
+    modo, items: carrito, entrega: entrega(), zona: $("zona").value, pago: $("pago").value,
     nombre: $("nombre").value, email: $("email").value.trim(), telefono: $("telefono").value,
     direccion: $("direccion").value, notas: $("notas").value, web: $("web").value
   };
-  const firma = JSON.stringify(datos);
-  if (firma === ultimoEnvio) return; // no repetir si tocan el botón dos veces
-  ultimoEnvio = firma;
-  try {
-    fetch("/api/pedido", { method: "POST", headers: { "Content-Type": "application/json" }, body: firma, keepalive: true })
-      .then(r => r.ok && datos.email && aviso("Te enviamos la confirmación a " + datos.email)).catch(() => {});
-  } catch (err) {}
 }
+async function enviarPedido(modo) {
+  const datos = datosPedido(modo), firma = JSON.stringify(datos);
+  if (modo === "whatsapp" && firma === ultimoEnvio) return null; // no repetir si tocan dos veces
+  ultimoEnvio = firma;
+  const r = await fetch("/api/pedido", { method: "POST", headers: { "Content-Type": "application/json" }, body: firma, keepalive: true });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || "No pudimos registrar el pedido.");
+  return j;
+}
+
+$("confirmar").addEventListener("click", async () => {
+  const c = calcular(), p = problemasWeb(c);
+  $("err").textContent = p;
+  if (p) return;
+  const b = $("confirmar");
+  b.disabled = true; b.textContent = "Enviando pedido…";
+  try {
+    const j = await enviarPedido("web");
+    const email = $("email").value.trim();
+    $("listo").innerHTML = `<div class="ok">✓</div><h3>¡Pedido confirmado!</h3>
+      <p>Tu número de pedido es <b>${esc(j.numero)}</b>.</p>
+      <p>Te enviamos la confirmación a <b>${esc(email)}</b>. Si no la ves, revisá la carpeta de spam.</p>
+      <p>Total: <b>${fmt(c.total)}</b> · Pago: ${esc($("pago").value)}</p>
+      <p class="small">En breve te contactamos para coordinar el pago y la entrega. Recordá que los pedidos se reservan una vez abonados.</p>
+      <button class="btn out sm" id="seguir" type="button">Seguir comprando</button>`;
+    $("listo").hidden = false;
+    carrito = {}; guardar(); ultimoEnvio = ""; catalogo(); render();
+    $("listo").scrollIntoView({ block: "start" });
+  } catch (err) {
+    $("err").textContent = err.message + " Probá de nuevo o finalizá tu pedido por WhatsApp.";
+  } finally {
+    b.disabled = false; b.textContent = "Confirmar pedido";
+  }
+});
+document.addEventListener("click", e => { if (e.target.id === "seguir") { $("listo").hidden = true; cerrar(); } });
 
 // ---- cajón del carrito ----
 const abrir = () => { $("carrito").classList.add("on"); $("carrito").setAttribute("aria-hidden", "false"); $("overlay").hidden = false; $("cerrarCarrito").focus(); };
