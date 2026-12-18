@@ -301,6 +301,11 @@
       </select>
       <label for="nombre">Tu nombre</label>
       <input id="nombre" autocomplete="name" placeholder="Nombre y apellido">
+      <label for="email">Tu email (para recibir la confirmación)</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.com">
+      <label for="telefono">Tu celular (opcional)</label>
+      <input id="telefono" type="tel" autocomplete="tel" placeholder="11 1234 5678">
+      <div class="trampa" aria-hidden="true"><label for="web">No completar</label><input id="web" tabindex="-1" autocomplete="off"></div>
       <div id="dirBox">
         <label for="direccion">Dirección de entrega</label>
         <input id="direccion" autocomplete="street-address" placeholder="Calle, número, piso y depto">

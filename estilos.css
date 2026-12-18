@@ -305,3 +305,4 @@ legend,#checkout label:not(.opt){font-weight:800;margin:14px 0 6px;display:block
 .footlogo{width:220px;padding:10px 14px}
 @media(max-width:520px){.brand img{height:44px}}
 @media(max-width:360px){.brand img{height:38px}}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

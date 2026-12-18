@@ -114,7 +114,7 @@ function cargarZonas() {
   if (z[prev] !== undefined) $("zona").value = prev;
 }
 document.querySelectorAll('input[name="entrega"]').forEach(r => r.addEventListener("change", () => { cargarZonas(); render(); }));
-["zona", "pago", "nombre", "direccion", "notas"].forEach(id => $(id).addEventListener("input", render));
+["zona", "pago", "nombre", "email", "telefono", "direccion", "notas"].forEach(id => $(id).addEventListener("input", render));
 
 // ---- totales y WhatsApp ----
 function calcular() {
@@ -157,6 +157,8 @@ function problemas(c) {
   if (c.domicilio && !c.zona) return "Elegí tu barrio o localidad para calcular el envío.";
   if (c.domicilio && !$("direccion").value.trim()) return "Completá la dirección de entrega.";
   if ($("pago").value === "Efectivo" && c.e !== "vdp") return "El efectivo es solo para retiro en Villa del Parque.";
+  const m = $("email").value.trim();
+  if (m && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)) return "Revisá tu email, parece incompleto.";
   return "";
 }
 
@@ -175,6 +177,7 @@ function mensaje(c) {
   if (c.rec) L.push(`Recargo link de pago (10%): ${fmt(c.rec)}`);
   L.push(`*TOTAL: ${fmt(c.total)}*`);
   if ($("nombre").value.trim()) L.push("", `Nombre: ${$("nombre").value.trim()}`);
+  if ($("email").value.trim()) L.push(`Email: ${$("email").value.trim()}`);
   if ($("notas").value.trim()) L.push(`Comentarios: ${$("notas").value.trim()}`);
   return L.join("\n");
 }
@@ -182,8 +185,26 @@ function mensaje(c) {
 $("enviar").addEventListener("click", e => {
   const p = problemas(calcular());
   $("err").textContent = p;
-  if (p) e.preventDefault();
+  if (p) { e.preventDefault(); return; }
+  avisarPorMail();
 });
+
+// ---- mails de confirmación (función /api/pedido en Vercel) ----
+let ultimoEnvio = "";
+function avisarPorMail() {
+  const datos = {
+    items: carrito, entrega: entrega(), zona: $("zona").value, pago: $("pago").value,
+    nombre: $("nombre").value, email: $("email").value.trim(), telefono: $("telefono").value,
+    direccion: $("direccion").value, notas: $("notas").value, web: $("web").value
+  };
+  const firma = JSON.stringify(datos);
+  if (firma === ultimoEnvio) return; // no repetir si tocan el botón dos veces
+  ultimoEnvio = firma;
+  try {
+    fetch("/api/pedido", { method: "POST", headers: { "Content-Type": "application/json" }, body: firma, keepalive: true })
+      .then(r => r.ok && datos.email && aviso("Te enviamos la confirmación a " + datos.email)).catch(() => {});
+  } catch (err) {}
+}
 
 // ---- cajón del carrito ----
 const abrir = () => { $("carrito").classList.add("on"); $("carrito").setAttribute("aria-hidden", "false"); $("overlay").hidden = false; $("cerrarCarrito").focus(); };
