@@ -299,3 +299,9 @@ legend,#checkout label:not(.opt){font-weight:800;margin:14px 0 6px;display:block
 .toast:empty{visibility:hidden}
 #destGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){#destGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* logo horizontal */
+.brand{padding:0;background:none}
+.brand img{height:58px;width:auto}
+.footlogo{width:220px;padding:10px 14px}
+@media(max-width:520px){.brand img{height:44px}}
+@media(max-width:360px){.brand img{height:38px}}
